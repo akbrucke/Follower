@@ -47,7 +47,7 @@ Currently, Follower is released for Windows 10/11 only, but Mac and Linux releas
 
 ## Building from Source (Windows)
 
-Maple uses CMake and automatically fetches JUCE (`9.0.5`) during configuration. No manual SDK downloads or git submodules are required.
+Follower uses CMake and automatically fetches JUCE (`9.0.5`) during configuration. No manual SDK downloads or git submodules are required.
 
 ### Prerequisites
 * **Git**
