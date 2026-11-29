@@ -38,6 +38,11 @@ After the cabinet, in true stereo, lives an implementation of the incredible **T
 ### Utility Features
 Lastly, Follower includes an effective noise gate, with a toggle for fast or slow release, high-pass/low-pass filters, for getting mix-ready tones, a collapsible chromatic tuner with mute function, and a preset browser, for browsing, saving, and flipping through presets.  
 
+## Demo Song  
+**Written by Gabriel Yadon**  
+
+https://github.com/user-attachments/assets/d038bac8-9df0-47cd-a2be-8844f62a71d0
+
 ## Screenshots  
 
 <img width="1142" height="604" alt="FollowerV1 1 0" src="https://github.com/user-attachments/assets/1c457334-4fcc-4c53-beee-ec4b2bd8a029" />
