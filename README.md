@@ -19,7 +19,7 @@ Even without these mods, this rare overdrive is special when combined with the a
 Also in front of the amp (in true post-metal fashion) are three time-based effects: **Tremolo**, **Analog Delay**, and **Hall Reverb**. Using these effects before the amps on high gain settings creates huge swells of lo-fi ambience, and using them in front of the amps set clean creates beautiful and delicate tones that feel amazing to play.  
 
 ### Amps
-Two component-modeled 100-watt amps. Every control works just as it would on the real amps. 
+Two analog-modeled 100-watt amps are the centerpieces of Follower:
 
 Amp 1: **Trainer Mark III** - a Canadian-made all-tube circuit offering loud, punchy cleans with a full midrange, and wonderful breakup when pushed with the overdrive pedal. It features a Treble Boost switch that compliments the tone perfectly.  
 
