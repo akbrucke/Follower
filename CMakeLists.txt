@@ -23,7 +23,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(JUCE clap_juce_extensions)
 
 if(WIN32)
-    set(FOLLOWER_JUCE_FORMATS VST3)
+    set(FOLLOWER_JUCE_FORMATS VST3 STANDALONE)
     set(FOLLOWER_BUILD_CLAP TRUE)
 elseif(APPLE)
     set(FOLLOWER_JUCE_FORMATS VST3 AU)
