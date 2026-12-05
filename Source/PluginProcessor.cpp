@@ -9,7 +9,6 @@ FollowerAudioProcessor::FollowerAudioProcessor()
                           .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       apvts (*this, nullptr, "Parameters", createParameterLayout())
 {
-    // Existing constructor initialization lines here...
 
     presetManager = std::make_unique<PresetManager> (
         apvts,
