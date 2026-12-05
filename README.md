@@ -70,7 +70,7 @@ Copy `Follower.vst3` into your system VST3 folder so your DAW can detect it.
 On Windows, this would be: `C:\Program Files\Common Files\VST3\`  
 Or, for Standalone, copy `Follower.exe` into `C:\Program Files\Hanging Puppet Audio\Follower`  
 
-## Building from Source (macOS, Apple silicon, VST3)
+## Building from Source (macOS, Apple silicon)
 
 ### Prerequisites
 * **Xcode Command Line Tools**  
@@ -95,7 +95,7 @@ Or, for AU, copy `Follower.component` into `~/Library/Audio/Plug-Ins/Components/
 
 - *Note that macOS AU builds are untested currently*  
 
-## Building from Source (Linux, CLAP)  
+## Building from Source (Linux)  
 
 ### Prerequisites  
 
