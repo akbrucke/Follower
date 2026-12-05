@@ -1,4 +1,5 @@
-![GitHub Release](https://img.shields.io/github/v/release/akbrucke/Follower?color=%23FFFFFF)
+![GitHub Release](https://img.shields.io/github/v/release/akbrucke/Follower?color=%23FFFFFF) [![Windows](https://custom-icon-badges.demolab.com/badge/Windows-0078D6?logo=windows11&logoColor=white)](#) [![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)](#)
+
 # Follower
 <p align="center">
    <img width="656" height="131" alt="FollowerLogo" src="https://github.com/user-attachments/assets/0b0b14ee-461a-44bb-9a54-a3c3c9762ec4" />  
@@ -43,11 +44,11 @@ Lastly, Follower includes an effective noise gate, with a toggle for fast or slo
 <img width="1142" height="604" alt="FollowerV1 1 0" src="https://github.com/user-attachments/assets/1c457334-4fcc-4c53-beee-ec4b2bd8a029" />
 
 ## Installation
-Currently, Follower is released for Windows 10/11 only, but Mac and Linux releases are coming soon. To grab the latest prebuilt release, head to the [releases page.](https://github.com/akbrucke/Follower/releases) A collection of presets is included with the installer.
+Currently, Follower is released for Windows (VST3, Standalone) and Linux (CLAP). Mac releases coming soon. To grab the latest prebuilt release, head to the [releases page.](https://github.com/akbrucke/Follower/releases)    
 
-## Building from Source (Windows)
+If building from source, Follower uses CMake and automatically fetches JUCE (`9.0.5`) and CLAP (if needed) during configuration.   
 
-Follower uses CMake and automatically fetches JUCE (`9.0.5`) during configuration. No manual SDK downloads or git submodules are required.
+## Building from Source (Windows)  
 
 ### Prerequisites
 * **Git**
@@ -64,11 +65,12 @@ And then compile the release build:
 `cmake --build build --config Release`
 
 3. Locate & Install the VST3 Plugin  
-The finished VST3 bundle will be located in `build\Follower_artefacts\Release\VST3\Follower.vst3`  
+The finished VST3 bundle/CLAP plugin will be located in `build\Follower_artefacts\Release`  
 Copy `Follower.vst3` into your system VST3 folder so your DAW can detect it.  
-On Windows, this would be: `C:\Program Files\Common Files\VST3`  
+On Windows, this would be: `C:\Program Files\Common Files\VST3\`  
+Or, for Standalone, copy `Follower.exe` into `C:\Program Files\Hanging Puppet Audio\Follower`  
 
-## Building from Source (macOS, Apple silicon)
+## Building from Source (macOS, Apple silicon, VST3)
 
 ### Prerequisites
 * **Xcode Command Line Tools**  
@@ -83,38 +85,40 @@ On Windows, this would be: `C:\Program Files\Common Files\VST3`
 
 2. Open a terminal in the root folder and run  
 `cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release`   
-And then compile the release build:  
-`cmake --build build --config Release`  
+then `cmake --build build`  
 
-3. Locate & Install the VST3 Plugin  
-The finished VST3 bundle will be located in `build\Follower_artefacts\Release\VST3\Follower.vst3`  
+3. Locate & Install the VST3/AU Plugin  
+The finished VST3/AU bundles will be located in `build\Follower_artefacts\Release`  
 Copy `Follower.vst3` into your system VST3 folder so your DAW can detect it.  
 On macOS, this would be: `~/Library/Audio/Plug-Ins/VST3/`  
+Or, for AU, copy `Follower.component` into `~/Library/Audio/Plug-Ins/Components/`  
 
-- *Note that Logic Pro and GarageBand only load Audio Units, so they won't see the VST3*
+- *Note that macOS AU builds are untested currently*  
 
-## Building from Source (Linux)  
+## Building from Source (Linux, CLAP)  
 
 ### Prerequisites  
-* JUCE 8 requires standard C++ build tools along with X11, FreeType, ALSA, and WebKit/GTK development headers to compile VST3 targets on Linux.  
 
-### Build Steps
+- Follower requires standard C++ build tools along with X11, FreeType, ALSA, and WebKit/GTK to compile CLAP targets on Linux. The CMakeLists.txt automatically fetches JUCE and CLAP.  
+
+### Build Steps  
 
 1. Clone the repository  
 
-2. Open a terminal in the root folder and run  
+2. Open a terminal in the root folder and run:  
 `cmake -B build -DCMAKE_BUILD_TYPE=Release`  
-And then compile the release build:  
-`cmake --build build --config Release`  
+And then compile the CLAP release target:  
+`cmake --build build`  
 
-3. Locate & Install the VST3 Plugin
-The finished VST3 bundle will be located in `build\Follower_artefacts\Release\VST3\Follower.vst3`  
-Copy `Follower.vst3` into your system VST3 folder so your DAW can detect it.  
-On Linux, this would be: `~/.vst3`  
+3. Locate & Install the CLAP Plugin  
+The finished CLAP binary will be located at `build/Follower_artefacts/Release/CLAP/Follower.clap`  
+Copy `Follower.clap` into your local CLAP folder so your DAW can detect it:  
+`~/.clap` 
 
 ## Changelog  
 FOLLOWER v1.1.0 (November 27, 2026)  
 -Added Windows installer  
+-Added Linux CLAP plugin  
 -Added full standalone version of the amp sim  
 -Added chromatic  tuner  
 -Added preset browser to plugin UI  
