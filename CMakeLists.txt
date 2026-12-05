@@ -3,6 +3,7 @@ project(Follower VERSION 1.1.0)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_COLOR_DIAGNOSTICS ON)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -10,11 +11,32 @@ FetchContent_Declare(
     GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
     GIT_TAG 8.0.4
 )
-FetchContent_MakeAvailable(JUCE)
+
+include(FetchContent)
+FetchContent_Declare(
+    clap_juce_extensions
+    GIT_REPOSITORY https://github.com/free-audio/clap-juce-extensions.git
+    GIT_TAG        main
+    GIT_SHALLOW    TRUE
+)
+
+FetchContent_MakeAvailable(JUCE clap_juce_extensions)
+
+if(WIN32)
+    set(FOLLOWER_JUCE_FORMATS VST3)
+    set(FOLLOWER_BUILD_CLAP TRUE)
+elseif(APPLE)
+    set(FOLLOWER_JUCE_FORMATS VST3 AU)
+    set(FOLLOWER_BUILD_CLAP FALSE)
+else() # Linux
+    set(FOLLOWER_JUCE_FORMATS "")
+    set(FOLLOWER_BUILD_CLAP TRUE)
+endif()
 
 juce_add_plugin(Follower
     COMPANY_NAME "Hanging Puppet Audio"
     VST3_CATEGORIES Fx Distortion
+    BUNDLE_ID "com.hangingpuppetaudio.follower"
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE
     NEEDS_MIDI_OUTPUT FALSE
@@ -23,7 +45,7 @@ juce_add_plugin(Follower
     COPY_PLUGIN_AFTER_BUILD FALSE
     PLUGIN_MANUFACTURER_CODE Brck
     PLUGIN_CODE Fllw
-    FORMATS VST3 Standalone
+    FORMATS ${FOLLOWER_JUCE_FORMATS}
     PRODUCT_NAME "Follower"
     ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/Resources/FollowerIcon.png"
 )
@@ -99,4 +121,10 @@ target_link_libraries(Follower
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags
+)
+
+clap_juce_extensions_plugin(
+    TARGET Follower
+    CLAP_ID "com.hangingpuppetaudio.follower"
+    CLAP_FEATURES audio-effect distortion
 )

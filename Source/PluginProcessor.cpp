@@ -5,7 +5,7 @@
 
 FollowerAudioProcessor::FollowerAudioProcessor()
     : AudioProcessor (BusesProperties()
-                          .withInput  ("Input",  juce::AudioChannelSet::mono(), true)
+                          .withInput  ("Input",  juce::AudioChannelSet::stereo(), true)
                           .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       apvts (*this, nullptr, "Parameters", createParameterLayout())
 {
@@ -114,20 +114,23 @@ juce::AudioProcessorValueTreeState::ParameterLayout FollowerAudioProcessor::crea
 
 void FollowerAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
-    currentSampleRate = sampleRate;
-    currentBlockSize = samplesPerBlock;
+    const double safeRate  = (sampleRate > 0.0) ? sampleRate : 48000.0;
+    const int    safeBlock = juce::jmax (64, samplesPerBlock);
+
+    currentSampleRate = safeRate;
+    currentBlockSize  = safeBlock;
     isPrepared = true;
 
-    tuner.prepare (sampleRate);
-    overdrive.prepare (sampleRate);
-    tremolo.prepare (sampleRate);
-    preDelay.prepare (sampleRate);
-    hallReverb.prepare (sampleRate);
-    trainerAmp.prepare (sampleRate);
-    rockerAmp.prepare (sampleRate);
-    tapeEcho.prepare (sampleRate);
+    tuner.prepare (safeRate);
+    overdrive.prepare (safeRate);
+    tremolo.prepare (safeRate);
+    preDelay.prepare (safeRate);
+    hallReverb.prepare (safeRate);
+    trainerAmp.prepare (safeRate);
+    rockerAmp.prepare (safeRate);
+    tapeEcho.prepare (safeRate);
 
-    juce::dsp::ProcessSpec spec { sampleRate, static_cast<juce::uint32> (samplesPerBlock), 2 };
+    juce::dsp::ProcessSpec spec { safeRate, static_cast<juce::uint32> (safeBlock), 2 };
     cabinetConvolution.prepare (spec);
     noiseGate.prepare (spec);
     noiseGate.setAttack (1.5f);
@@ -183,6 +186,9 @@ bool FollowerAudioProcessor::isBusesLayoutSupported (const BusesLayout& layouts)
 
 void FollowerAudioProcessor::selectBuiltInIr (int index)
 {
+    if (! isPrepared)
+        return;
+
     const int clamped = std::clamp (index, 0, 3);
     if (! usingCustomIr && clamped == lastBuiltInIrIndex)
         return;
