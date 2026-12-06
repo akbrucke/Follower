@@ -41,12 +41,12 @@ Lastly, Follower includes an effective noise gate, with a toggle for fast or slo
 
 ## Screenshots  
 
-<img width="1142" height="604" alt="FollowerV1 1 0" src="https://github.com/user-attachments/assets/1c457334-4fcc-4c53-beee-ec4b2bd8a029" />
+<img width="1270" height="730" alt="Follower v1 1 0" src="https://github.com/user-attachments/assets/d1067459-650b-40f1-beb3-aa008aaf4be3" />  
 
 ## Installation
 Currently, Follower is released for Windows (VST3, Standalone) and Linux (CLAP). Mac releases coming soon. To grab the latest prebuilt release, head to the [releases page.](https://github.com/akbrucke/Follower/releases)    
 
-If building from source, Follower uses CMake and automatically fetches JUCE (`9.0.5`) and CLAP (if needed) during configuration.   
+If building from source, Follower uses CMake and automatically fetches JUCE and CLAP (if needed) during configuration.   
 
 ## Building from Source (Windows)  
 
@@ -69,6 +69,7 @@ The finished VST3 bundle/CLAP plugin will be located in `build\Follower_artefact
 Copy `Follower.vst3` into your system VST3 folder so your DAW can detect it.  
 On Windows, this would be: `C:\Program Files\Common Files\VST3\`  
 Or, for Standalone, copy `Follower.exe` into `C:\Program Files\Hanging Puppet Audio\Follower`  
+***Note:** for Standalone, you will need to point CMakeLists to your local ASIO SDK folder in order to build with ASIO.*  
 
 ## Building from Source (macOS, Apple silicon)
 
@@ -92,8 +93,7 @@ The finished VST3/AU bundles will be located in `build\Follower_artefacts\Releas
 Copy `Follower.vst3` into your system VST3 folder so your DAW can detect it.  
 On macOS, this would be: `~/Library/Audio/Plug-Ins/VST3/`  
 Or, for AU, copy `Follower.component` into `~/Library/Audio/Plug-Ins/Components/`  
-
-- *Note that macOS AU builds for Follower are untested currently*  
+***Note:** macOS builds for Panorama are untested currently*  
 
 ## Building from Source (Linux)  
 
